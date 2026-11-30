@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 986" width="1020" height="986" role="img" aria-labelledby="title desc">
   <title id="title">RobG V4 socket adapter and power supply schematic</title>
-  <desc id="desc">Eight ESP32 outputs feed the V4 socket through series resistors. Seven signals have a pull-down and LED_PWM has a pull-up to the DevKitC 3V3 pin. A 12 V to 5 V buck converter powers the ESP32. The hardware guide contains the same connections as a table.</desc>
+  <desc id="desc">Seven ESP32 outputs feed the V4 socket through series resistors. Six signals have a pull-down and LED_PWM has a pull-up to the DevKitC 3V3 pin. A 12 V to 5 V buck converter powers the ESP32. The hardware guide contains the same connections as a table.</desc>
   <style>
     text {font-family:Arial,Helvetica,sans-serif;fill:#172c36}
     .title {font-size:34px;font-weight:bold} .section {font-size:21px;font-weight:bold}
@@ -91,16 +91,9 @@
   <text x="776" y="495" class="pin" text-anchor="start">06</text>
   <text x="820" y="495" class="label" text-anchor="start">CLK</text>
   <text x="213" y="552" class="pin" text-anchor="end">GPIO23</text>
-  <path d="M232 547 H330 M408 547 H760" class="wire"/>
-  <rect x="330" y="536" width="78" height="22" class="res"/>
-  <text x="369.0" y="552" class="value" text-anchor="middle">1 kΩ</text>
-  <path d="M510 547 v24 h54 M635 571 h14" class="wire"/>
-  <circle cx="510" cy="547" r="4.1" fill="#295b62"/>
-  <rect x="564" y="560" width="71" height="22" class="res"/>
-  <text x="599.5" y="576" class="value" text-anchor="middle">47 kΩ</text>
-  <text x="655" y="576" class="net" text-anchor="start">GND</text>
-  <text x="776" y="552" class="pin" text-anchor="start">12</text>
-  <text x="820" y="552" class="label" text-anchor="start">COL</text>
+  <text x="250" y="552" class="small">Leave open on the V4 adapter</text>
+  <text x="776" y="552" class="pin">12</text>
+  <text x="820" y="552" class="label">Open</text>
   <text x="213" y="609" class="pin" text-anchor="end">GPIO25</text>
   <path d="M232 604 H330 M408 604 H760" class="wire"/>
   <rect x="330" y="593" width="78" height="22" class="res"/>
@@ -122,7 +115,7 @@
   <path d="M232 701 H760" class="wire"/>
   <text x="776" y="706" class="pin" text-anchor="start">20</text>
   <text x="820" y="706" class="label" text-anchor="start">GND</text>
-  <text x="32" y="755" class="small" text-anchor="start">GND labels share one return. 3V3 is the DevKitC rail. DIP pins 1–4 and 14–19 are open.</text>
+  <text x="32" y="755" class="small" text-anchor="start">GND labels share one return. 3V3 is the DevKitC rail. DIP pins 1–4, 12 and 14–19 are open.</text>
   <text x="32" y="805" class="section" text-anchor="start">Power from the original 12 V input</text>
   <rect x="32" y="827" width="200" height="119" class="body"/>
   <rect x="382" y="827" width="238" height="119" class="body"/>

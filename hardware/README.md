@@ -10,7 +10,7 @@ The diagram and pin numbers below cover the direct-wired ESPHome build. The orig
 - ESP32-DevKitC V4 with a classic WROOM-32 or WROOM-32E module and 4 MB flash.
 - DIP-20 male plug for the MSP430 socket, insulated hookup wire and mounting hardware.
 - Buck converter rated for the 12 V input and the ESP32’s Wi-Fi current peaks, adjusted to 5.0 V.
-- Six 1 kΩ resistors, two 4.7 kΩ resistors, eight 47 kΩ resistors and one 10 kΩ resistor.
+- Five 1 kΩ resistors, two 4.7 kΩ resistors, seven 47 kΩ resistors and one 10 kΩ resistor.
 
 ## Socket and signal wiring
 
@@ -24,12 +24,13 @@ Use the notch and pin-1 mark on the actual socket. DIP numbering runs counterclo
 | GPIO19 | 11 | A4B, tube anode select | 1 kΩ | 47 kΩ to GND |
 | GPIO21 | 5 | RES, CD4017 reset | 4.7 kΩ | 47 kΩ to GND |
 | GPIO22 | 6 | CLK, CD4017 clock | 4.7 kΩ | 47 kΩ to GND |
-| GPIO23 | 12 | COL, separator driver | 1 kΩ | 47 kΩ to GND |
 | GPIO25 | 13 | LED_PWM, active-low backlight | 1 kΩ | 47 kΩ to ESP32 3V3 |
 | — | 7 | ENA, CD4017 clock inhibit | — | 10 kΩ to GND |
 | GND | 20 | Signal ground | Wire | Common ground |
 
-Leave DIP pins 1–4 and 14–19 open on the adapter. This includes pin 1, the original MSP430 supply. GPIO26, GPIO32 and GPIO33 are unused. The original push buttons have no connection to this build. The supplied firmware sets `use_buffer: false` and `reverse_tubes: true`.
+Leave DIP pins 1–4, 12 and 14–19 open on the adapter. This includes pin 1, the original MSP430 supply. GPIO26, GPIO32 and GPIO33 are unused. The original push buttons have no connection to this build. The supplied firmware sets `use_buffer: false` and `reverse_tubes: true`.
+
+The board marked **v4** used here has one backlight LED per tube. No separate colon lamp is visible between the two middle tubes. RobG lists the hour/minute separator among the additions to a later kit. The V5 reference schematic labels socket pin 12 `COL`. Leave the firmware’s GPIO23 separator output unwired on this V4 adapter. The backlight uses GPIO25 independently. [Original kit description](https://www.tindie.com/products/robg/msp430-nixie-clock-kit/)
 
 ## Power and first start
 

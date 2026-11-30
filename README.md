@@ -2,7 +2,7 @@
 
 This project started with the V4 board from [RobG’s MSP430 Nixie Clock kit on Tindie](https://www.tindie.com/products/robg/msp430-nixie-clock-kit/). An ESP32 connects through the original MSP430 socket and drives the existing four-tube display. ESPHome adds network time and Home Assistant controls.
 
-The adapter uses a DIP-20 plug, eight GPIO signals and a 5 V buck converter powered from the clock’s original 12 V input. The V4 board still drives the tubes and generates their high voltage.
+The adapter uses a DIP-20 plug, seven GPIO signals and a 5 V buck converter powered from the clock’s original 12 V input. The V4 board still drives the tubes and generates their high voltage.
 
 [![Retrofit schematic showing the ESP32, adapter resistors, MSP430 socket and power connections](hardware/retrofit.svg)](hardware/retrofit.svg)
 
@@ -34,7 +34,7 @@ On a power-on reset, the four tubes step from `0000` through `9999`, holding eac
 | Time and format | SNTP or Home Assistant supplies the time. The default zone is Europe/Berlin. Set both timezone entries in the YAML for another location. Choose 12- or 24-hour display. |
 | Backlight | Adjust the LEDs under the tubes from 0 to 9. |
 | Cathode protection | **Slot Machine** runs a five-second digit cycle on all four tubes every quarter hour while the display is enabled. **Interval** shows the time for two seconds out of ten. **Off** shows the time continuously while the display is on. |
-| Separator | If separator lamps are fitted, choose off, a PM indicator, a one-second blink cycle, or a double blink for PM in 12-hour mode. |
+| Separator | The documented V4 board has four backlight LEDs and no visible colon lamps between the tubes. The separator control has no visible effect on this build. |
 
 ### English and German dashboard
 
