@@ -1,0 +1,31 @@
+device_name: Nixie-Uhr
+setup_network: Nixie-Uhr Setup
+display: Anzeige
+hour_24: 24-Stunden-Anzeige
+brightness: Hintergrund-LEDs
+effect: Kathodenschutz
+separator: Trenner
+time_valid: Uhrzeit gültig
+reset_reason: Letzter Neustartgrund
+effect_options: [Aus, Slot Machine, Intervall]
+separator_options: [Aus, PM, Sekundenblinken, Sekundenblinken + PM]
+language_label: Sprache / Language
+synchronized: Synchronisiert
+waiting: Warte auf Zeitquelle
+unavailable: Nicht verfügbar
+reboot_prefix: 'Neustart angefordert von '
+reset_reasons:
+  unknown source: Unbekannte Ursache
+  power-on event: Einschalten
+  external pin: Externer Reset-Pin
+  software via esp_restart: Software-Neustart
+  exception/panic: Programmabsturz
+  interrupt watchdog: Interrupt-Watchdog
+  task watchdog: Task-Watchdog
+  other watchdogs: Anderer Watchdog
+  exiting deep sleep mode: Aufwachen aus dem Tiefschlaf
+  brownout: Unterspannung
+  USB peripheral: USB-Peripherie
+  efuse error: eFuse-Fehler
+  power glitch detected: Störung der Versorgungsspannung
+  CPU lock up: CPU blockiert

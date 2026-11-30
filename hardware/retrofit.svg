@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 986" width="1020" height="986" role="img" aria-labelledby="title desc">
+  <title id="title">RobG V4 socket adapter and power supply schematic</title>
+  <desc id="desc">Eight ESP32 outputs feed the V4 socket through series resistors. Seven signals have a pull-down and LED_PWM has a pull-up to the DevKitC 3V3 pin. A 12 V to 5 V buck converter powers the ESP32. The hardware guide contains the same connections as a table.</desc>
+  <style>
+    text {font-family:Arial,Helvetica,sans-serif;fill:#172c36}
+    .title {font-size:34px;font-weight:bold} .section {font-size:21px;font-weight:bold}
+    .part {font-size:18px;font-weight:bold} .label {font-size:16px}
+    .pin {font-family:monospace;font-size:17px;font-weight:bold}
+    .small {font-size:14px} .net {font-family:monospace;font-size:14px;font-weight:bold;fill:#195951}
+    .wire {fill:none;stroke:#295b62;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .body {fill:#edf4f3;stroke:#87a6a3;stroke-width:1.5}
+    .res {fill:#fff;stroke:#295b62;stroke-width:2}
+    .value {font-size:15px;text-anchor:middle}
+  </style>
+  <rect width="1020" height="986" fill="#fcfbf7"/>
+
+  <text x="32" y="48" class="title" text-anchor="start">RobG V4 socket adapter</text>
+  <text x="32" y="77" class="label" text-anchor="start">ESP32-DevKitC V4   /   Direct wiring   /   DIP-20 in the original MSP430 socket</text>
+  <text x="32" y="124" class="section" text-anchor="start">Display and control</text>
+  <text x="870" y="122" class="small" text-anchor="middle">Pins by socket number</text>
+  <rect x="32" y="145" width="200" height="580" class="body"/>
+  <rect x="760" y="145" width="228" height="580" class="body"/>
+  <text x="48" y="175" class="part" text-anchor="start">ESP32-DevKitC</text>
+  <text x="776" y="175" class="part" text-anchor="start">RobG V4 · DIP-20</text>
+  <text x="369" y="174" class="small" text-anchor="middle">Series</text>
+  <text x="610" y="174" class="small" text-anchor="middle">Socket-side bias</text>
+  <text x="213" y="210" class="pin" text-anchor="end">GPIO16</text>
+  <path d="M232 205 H330 M408 205 H760" class="wire"/>
+  <rect x="330" y="194" width="78" height="22" class="res"/>
+  <text x="369.0" y="210" class="value" text-anchor="middle">1 kΩ</text>
+  <path d="M510 205 v24 h54 M635 229 h14" class="wire"/>
+  <circle cx="510" cy="205" r="4.1" fill="#295b62"/>
+  <rect x="564" y="218" width="71" height="22" class="res"/>
+  <text x="599.5" y="234" class="value" text-anchor="middle">47 kΩ</text>
+  <text x="655" y="234" class="net" text-anchor="start">GND</text>
+  <text x="776" y="210" class="pin" text-anchor="start">08</text>
+  <text x="820" y="210" class="label" text-anchor="start">A1B</text>
+  <text x="213" y="267" class="pin" text-anchor="end">GPIO17</text>
+  <path d="M232 262 H330 M408 262 H760" class="wire"/>
+  <rect x="330" y="251" width="78" height="22" class="res"/>
+  <text x="369.0" y="267" class="value" text-anchor="middle">1 kΩ</text>
+  <path d="M510 262 v24 h54 M635 286 h14" class="wire"/>
+  <circle cx="510" cy="262" r="4.1" fill="#295b62"/>
+  <rect x="564" y="275" width="71" height="22" class="res"/>
+  <text x="599.5" y="291" class="value" text-anchor="middle">47 kΩ</text>
+  <text x="655" y="291" class="net" text-anchor="start">GND</text>
+  <text x="776" y="267" class="pin" text-anchor="start">09</text>
+  <text x="820" y="267" class="label" text-anchor="start">A2B</text>
+  <text x="213" y="324" class="pin" text-anchor="end">GPIO18</text>
+  <path d="M232 319 H330 M408 319 H760" class="wire"/>
+  <rect x="330" y="308" width="78" height="22" class="res"/>
+  <text x="369.0" y="324" class="value" text-anchor="middle">1 kΩ</text>
+  <path d="M510 319 v24 h54 M635 343 h14" class="wire"/>
+  <circle cx="510" cy="319" r="4.1" fill="#295b62"/>
+  <rect x="564" y="332" width="71" height="22" class="res"/>
+  <text x="599.5" y="348" class="value" text-anchor="middle">47 kΩ</text>
+  <text x="655" y="348" class="net" text-anchor="start">GND</text>
+  <text x="776" y="324" class="pin" text-anchor="start">10</text>
+  <text x="820" y="324" class="label" text-anchor="start">A3B</text>
+  <text x="213" y="381" class="pin" text-anchor="end">GPIO19</text>
+  <path d="M232 376 H330 M408 376 H760" class="wire"/>
+  <rect x="330" y="365" width="78" height="22" class="res"/>
+  <text x="369.0" y="381" class="value" text-anchor="middle">1 kΩ</text>
+  <path d="M510 376 v24 h54 M635 400 h14" class="wire"/>
+  <circle cx="510" cy="376" r="4.1" fill="#295b62"/>
+  <rect x="564" y="389" width="71" height="22" class="res"/>
+  <text x="599.5" y="405" class="value" text-anchor="middle">47 kΩ</text>
+  <text x="655" y="405" class="net" text-anchor="start">GND</text>
+  <text x="776" y="381" class="pin" text-anchor="start">11</text>
+  <text x="820" y="381" class="label" text-anchor="start">A4B</text>
+  <text x="213" y="438" class="pin" text-anchor="end">GPIO21</text>
+  <path d="M232 433 H330 M408 433 H760" class="wire"/>
+  <rect x="330" y="422" width="78" height="22" class="res"/>
+  <text x="369.0" y="438" class="value" text-anchor="middle">4.7 kΩ</text>
+  <path d="M510 433 v24 h54 M635 457 h14" class="wire"/>
+  <circle cx="510" cy="433" r="4.1" fill="#295b62"/>
+  <rect x="564" y="446" width="71" height="22" class="res"/>
+  <text x="599.5" y="462" class="value" text-anchor="middle">47 kΩ</text>
+  <text x="655" y="462" class="net" text-anchor="start">GND</text>
+  <text x="776" y="438" class="pin" text-anchor="start">05</text>
+  <text x="820" y="438" class="label" text-anchor="start">RES</text>
+  <text x="213" y="495" class="pin" text-anchor="end">GPIO22</text>
+  <path d="M232 490 H330 M408 490 H760" class="wire"/>
+  <rect x="330" y="479" width="78" height="22" class="res"/>
+  <text x="369.0" y="495" class="value" text-anchor="middle">4.7 kΩ</text>
+  <path d="M510 490 v24 h54 M635 514 h14" class="wire"/>
+  <circle cx="510" cy="490" r="4.1" fill="#295b62"/>
+  <rect x="564" y="503" width="71" height="22" class="res"/>
+  <text x="599.5" y="519" class="value" text-anchor="middle">47 kΩ</text>
+  <text x="655" y="519" class="net" text-anchor="start">GND</text>
+  <text x="776" y="495" class="pin" text-anchor="start">06</text>
+  <text x="820" y="495" class="label" text-anchor="start">CLK</text>
+  <text x="213" y="552" class="pin" text-anchor="end">GPIO23</text>
+  <path d="M232 547 H330 M408 547 H760" class="wire"/>
+  <rect x="330" y="536" width="78" height="22" class="res"/>
+  <text x="369.0" y="552" class="value" text-anchor="middle">1 kΩ</text>
+  <path d="M510 547 v24 h54 M635 571 h14" class="wire"/>
+  <circle cx="510" cy="547" r="4.1" fill="#295b62"/>
+  <rect x="564" y="560" width="71" height="22" class="res"/>
+  <text x="599.5" y="576" class="value" text-anchor="middle">47 kΩ</text>
+  <text x="655" y="576" class="net" text-anchor="start">GND</text>
+  <text x="776" y="552" class="pin" text-anchor="start">12</text>
+  <text x="820" y="552" class="label" text-anchor="start">COL</text>
+  <text x="213" y="609" class="pin" text-anchor="end">GPIO25</text>
+  <path d="M232 604 H330 M408 604 H760" class="wire"/>
+  <rect x="330" y="593" width="78" height="22" class="res"/>
+  <text x="369.0" y="609" class="value" text-anchor="middle">1 kΩ</text>
+  <path d="M510 604 v24 h54 M635 628 h14" class="wire"/>
+  <circle cx="510" cy="604" r="4.1" fill="#295b62"/>
+  <rect x="564" y="617" width="71" height="22" class="res"/>
+  <text x="599.5" y="633" class="value" text-anchor="middle">47 kΩ</text>
+  <text x="655" y="633" class="net" text-anchor="start">3V3</text>
+  <text x="776" y="609" class="pin" text-anchor="start">13</text>
+  <text x="820" y="609" class="label" text-anchor="start">LED_PWM</text>
+  <text x="485" y="666" class="net" text-anchor="end">GND</text>
+  <path d="M493 661 H564 M635 661 H760" class="wire"/>
+  <rect x="564" y="650" width="71" height="22" class="res"/>
+  <text x="599.5" y="666" class="value" text-anchor="middle">10 kΩ</text>
+  <text x="776" y="666" class="pin" text-anchor="start">07</text>
+  <text x="820" y="666" class="label" text-anchor="start">ENA / inhibit</text>
+  <text x="213" y="706" class="pin" text-anchor="end">GND</text>
+  <path d="M232 701 H760" class="wire"/>
+  <text x="776" y="706" class="pin" text-anchor="start">20</text>
+  <text x="820" y="706" class="label" text-anchor="start">GND</text>
+  <text x="32" y="755" class="small" text-anchor="start">GND labels share one return. 3V3 is the DevKitC rail. DIP pins 1–4 and 14–19 are open.</text>
+  <text x="32" y="805" class="section" text-anchor="start">Power from the original 12 V input</text>
+  <rect x="32" y="827" width="200" height="119" class="body"/>
+  <rect x="382" y="827" width="238" height="119" class="body"/>
+  <rect x="760" y="827" width="228" height="119" class="body"/>
+  <text x="49" y="854" class="part" text-anchor="start">V4 barrel jack J2</text>
+  <text x="500" y="854" class="part" text-anchor="middle">DC/DC buck converter</text>
+  <text x="776" y="854" class="part" text-anchor="start">ESP32-DevKitC</text>
+  <text x="214" y="891" class="pin" text-anchor="end">+12 V</text>
+  <path d="M232 886 H382 M620 886 H760" class="wire"/>
+  <text x="400" y="891" class="pin" text-anchor="start">IN+</text>
+  <text x="602" y="891" class="pin" text-anchor="end">OUT+</text>
+  <text x="778" y="891" class="pin" text-anchor="start">5V</text>
+  <text x="214" y="928" class="pin" text-anchor="end">GND</text>
+  <path d="M232 923 H382 M620 923 H760" class="wire"/>
+  <text x="400" y="928" class="pin" text-anchor="start">IN−</text>
+  <text x="602" y="928" class="pin" text-anchor="end">OUT−</text>
+  <text x="778" y="928" class="pin" text-anchor="start">GND</text>
+  <text x="690" y="876" class="net" text-anchor="middle">5.0 V</text>
+  <text x="32" y="972" class="small" text-anchor="start">J2 also feeds the existing V4 circuitry. Disconnect USB when powering the DevKitC from the buck converter.</text>
+</svg>
