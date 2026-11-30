@@ -1,6 +1,6 @@
 # Wiring the V4 socket adapter
 
-The diagram and pin numbers below cover the direct-wired ESPHome build. The original MSP430 is removed, and a DIP-20 plug takes its place. The CD4017, tube drivers and high-voltage converter stay on the clock board. [Retrofit schematic](retrofit.svg)
+The main circuit in the diagram and the pin table cover the direct-wired V4 with backlighting only. The inset shows the extra branch for a board with separator lamps. The original MSP430 is removed, and a DIP-20 plug takes its place. The CD4017, tube drivers and high-voltage converter stay on the clock board. [Retrofit schematic](retrofit.svg)
 
 **High voltage.** The original converter produces approximately 180 V and remains powered when Home Assistant turns off the display. Disconnect the 12 V adapter before opening the case. Before touching the circuitry, soldering or moving the DIP adapter, verify with a suitably rated meter that the high-voltage capacitor has discharged. High-voltage measurements require appropriate equipment and experience.
 
@@ -30,7 +30,16 @@ Use the notch and pin-1 mark on the actual socket. DIP numbering runs counterclo
 
 Leave DIP pins 1–4, 12 and 14–19 open on the adapter. This includes pin 1, the original MSP430 supply. GPIO26, GPIO32 and GPIO33 are unused. The original push buttons have no connection to this build. The supplied firmware sets `use_buffer: false` and `reverse_tubes: true`.
 
-The board marked **v4** used here has one backlight LED per tube. No separate colon lamp is visible between the two middle tubes. RobG lists the hour/minute separator among the additions to a later kit. The V5 reference schematic labels socket pin 12 `COL`. Leave the firmware’s GPIO23 separator output unwired on this V4 adapter. The backlight uses GPIO25 independently. [Original kit description](https://www.tindie.com/products/robg/msp430-nixie-clock-kit/)
+The board marked **v4** used here has one backlight LED per tube. No separate colon lamp is visible between the two middle tubes. RobG lists the hour/minute separator among the additions to a later kit. The V5 reference schematic labels socket pin 12 `COL`. Leave GPIO23 unwired on this V4 adapter. The default firmware leaves the pin unconfigured. The backlight uses GPIO25 independently. [Original kit description](https://www.tindie.com/products/robg/msp430-nixie-clock-kit/)
+
+## Optional separator driver
+
+| Hardware | GPIO23 on the adapter | ESPHome configuration |
+| --- | --- | --- |
+| Four tubes with backlighting only | Leave GPIO23 and DIP pin 12 open. | Leave the `separator:` line commented out. |
+| Fitted separator lamps with a verified compatible driver | Connect GPIO23 through **1 kΩ** to the driver’s logic input. Add **47 kΩ** from the input side of that resistor to common GND. | Uncomment the `separator: !include …` line and rebuild. |
+
+On the V5 reference schematic the driver input is **COL at MSP430 socket pin 12**. Verify that mapping, pin orientation, logic levels and the rest of the pinout on the actual revision before using this variant. Connect GPIO23 only to the low-voltage driver input. The existing board driver supplies the lamp current. The seven other GPIO connections, including the backlight on GPIO25, are the same on an otherwise compatible board. The separator-equipped configuration has been compiled and its GPIO switching tested in software. Physical verification is on the V4 backlight-only build.
 
 ## Power and first start
 

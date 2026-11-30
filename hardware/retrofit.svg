@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 986" width="1020" height="986" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 1176" width="1020" height="1176" role="img" aria-labelledby="title desc">
   <title id="title">RobG V4 socket adapter and power supply schematic</title>
-  <desc id="desc">Seven ESP32 outputs feed the V4 socket through series resistors. Six signals have a pull-down and LED_PWM has a pull-up to the DevKitC 3V3 pin. A 12 V to 5 V buck converter powers the ESP32. The hardware guide contains the same connections as a table.</desc>
+  <desc id="desc">Seven ESP32 outputs feed the V4 socket through series resistors. Six signals have a pull-down and LED_PWM has a pull-up to the DevKitC 3V3 pin. A 12 V to 5 V buck converter powers the ESP32. The optional wiring inset shows GPIO23 driving the low-voltage COL input through 1 kΩ with a 47 kΩ pull-down.</desc>
   <style>
     text {font-family:Arial,Helvetica,sans-serif;fill:#172c36}
     .title {font-size:34px;font-weight:bold} .section {font-size:21px;font-weight:bold}
@@ -12,7 +12,7 @@
     .res {fill:#fff;stroke:#295b62;stroke-width:2}
     .value {font-size:15px;text-anchor:middle}
   </style>
-  <rect width="1020" height="986" fill="#fcfbf7"/>
+  <rect width="1020" height="1176" fill="#fcfbf7"/>
 
   <text x="32" y="48" class="title" text-anchor="start">RobG V4 socket adapter</text>
   <text x="32" y="77" class="label" text-anchor="start">ESP32-DevKitC V4   /   Direct wiring   /   DIP-20 in the original MSP430 socket</text>
@@ -91,7 +91,7 @@
   <text x="776" y="495" class="pin" text-anchor="start">06</text>
   <text x="820" y="495" class="label" text-anchor="start">CLK</text>
   <text x="213" y="552" class="pin" text-anchor="end">GPIO23</text>
-  <text x="250" y="552" class="small">Leave open on the V4 adapter</text>
+  <text x="250" y="552" class="small">Leave open on the backlight-only V4</text>
   <text x="776" y="552" class="pin">12</text>
   <text x="820" y="552" class="label">Open</text>
   <text x="213" y="609" class="pin" text-anchor="end">GPIO25</text>
@@ -135,4 +135,18 @@
   <text x="778" y="928" class="pin" text-anchor="start">GND</text>
   <text x="690" y="876" class="net" text-anchor="middle">5.0 V</text>
   <text x="32" y="972" class="small" text-anchor="start">J2 also feeds the existing V4 circuitry. Disconnect USB when powering the DevKitC from the buck converter.</text>
+  <text x="32" y="1022" class="section">Optional branch for a board with fitted separator lamps</text>
+  <text x="32" y="1050" class="small">Enable the separator in ESPHome after confirming the 3.3 V-compatible COL input. Pin 12 is the V5 reference.</text>
+  <rect x="32" y="1072" width="200" height="76" class="body"/>
+  <rect x="760" y="1072" width="228" height="76" class="body"/>
+  <text x="213" y="1113" class="pin" text-anchor="end">GPIO23</text>
+  <path d="M232 1108 H330 M408 1108 H760 M510 1108 v27 h54 M635 1135 h14" class="wire"/>
+  <rect x="330" y="1097" width="78" height="22" class="res"/>
+  <text x="369" y="1113" class="value">1 kΩ</text>
+  <circle cx="510" cy="1108" r="4.1" fill="#295b62"/>
+  <rect x="564" y="1124" width="71" height="22" class="res"/>
+  <text x="599.5" y="1140" class="value">47 kΩ</text>
+  <text x="655" y="1140" class="net">GND</text>
+  <text x="776" y="1113" class="pin">12</text>
+  <text x="820" y="1113" class="label">COL input</text>
 </svg>

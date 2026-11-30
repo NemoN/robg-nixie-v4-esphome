@@ -8,6 +8,16 @@ The adapter uses a DIP-20 plug, seven GPIO signals and a 5 V buck converter powe
 
 **[Hardware and wiring guide](hardware/README.md)** · **[ESPHome configuration](esphome/nixie-uhr.yaml)** · **[Home Assistant dashboard](home-assistant/dashboard.py)**
 
+## Choose the display hardware
+
+The default configuration is for the V4 in the schematic above, with four tubes and a backlight. GPIO23 is left unconfigured, and ESPHome exposes no separator control. The display, backlight and cathode cycling work independently of a separator lamp.
+
+For a board with fitted colon lamps and a verified active-high, 3.3 V-compatible `COL` driver, enable the following line under `robg_nixie` in `esphome/nixie-uhr.yaml` and rebuild. The same firmware source then drives GPIO23 and publishes the original separator select for Home Assistant. The hardware guide shows the extra connection. [Wiring both variants](hardware/README.md#optional-separator-driver)
+
+```yaml
+  separator: !include components/robg_nixie/separator.yaml
+```
+
 ## Build and install
 
 1. Use a classic ESP32-DevKitC V4 with an ESP32-WROOM-32 or WROOM-32E and 4 MB flash. The checked-in configuration matches the direct-wired adapter shown above. Read the wiring guide before connecting the clock.
@@ -34,7 +44,7 @@ On a power-on reset, the four tubes step from `0000` through `9999`, holding eac
 | Time and format | SNTP or Home Assistant supplies the time. The default zone is Europe/Berlin. Set both timezone entries in the YAML for another location. Choose 12- or 24-hour display. |
 | Backlight | Adjust the LEDs under the tubes from 0 to 9. |
 | Cathode protection | **Slot Machine** runs a five-second digit cycle on all four tubes every quarter hour while the display is enabled. **Interval** shows the time for two seconds out of ten. **Off** shows the time continuously while the display is on. |
-| Separator | The documented V4 board has four backlight LEDs and no visible colon lamps between the tubes. The separator control has no visible effect on this build. |
+| Separator | Available with the separator driver enabled. Choose off, PM, a one-second blink cycle, or a double blink for PM in 12-hour mode. |
 
 ### English and German dashboard
 
@@ -44,8 +54,8 @@ The optional dashboard uses built-in Home Assistant cards. With Python 3.10 or l
 python3 home-assistant/dashboard.py
 ```
 
-Choose **DE** or **EN** under **Sprache / Language**. Labels and option text change immediately for everyone using that dashboard. The ESP32 remembers the selection. The underlying ESPHome entities keep their original German names for existing automations. If your instance assigned different entity IDs, update `ENTITIES` in the generator before running it.
+Choose **DE** or **EN** under **Sprache / Language**. Labels and option text change immediately for everyone using that dashboard. The ESP32 remembers the selection. The dashboard shows the separator controls only when the device reports a separator mode. The underlying ESPHome entities keep their original German names for existing automations. If your instance assigned different entity IDs, update `ENTITIES` in the generator before running it.
 
 ## Verification
 
-The firmware has been installed and updated over Wi-Fi on a V4 retrofit. Wi-Fi, clock synchronization, Home Assistant control states and the language selector were checked on the device. The cold-start digit sequence and its timing were also checked in emulation. To run the display logic tests on a computer with a C99 compiler, use `sh tests/run.sh`.
+The firmware has been installed and updated over Wi-Fi on a V4 retrofit. Wi-Fi, clock synchronization, Home Assistant control states and the language selector were checked on the device. The cold-start digit sequence and its timing were also checked in emulation. Run `sh tests/run.sh` with a C99 compiler and a C++17 compiler to test display timing and GPIO writes for both hardware variants.

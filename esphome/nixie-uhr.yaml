@@ -76,10 +76,8 @@ robg_nixie:
     id: nixie_effect
     name: ${registry.effect}
     options: ${registry.effect_options}
-  separator:
-    id: nixie_separator
-    name: ${registry.separator}
-    options: ${registry.separator_options}
+  # Enable only on a board with a verified, wired separator driver.
+  # separator: !include components/robg_nixie/separator.yaml
   hour_24:
     id: nixie_24_hour
     name: ${registry.hour_24}

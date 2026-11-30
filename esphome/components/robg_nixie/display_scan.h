@@ -22,13 +22,20 @@ constexpr uint32_t SeparatorMask = 1UL << Separator;
 constexpr uint32_t LedMask = 1UL << Led;
 constexpr uint32_t EnableMask = 1UL << BufferEnable;
 
-inline void idle_outputs(bool use_buffer = true) {
-    REG_WRITE(GPIO_OUT_W1TS_REG, LedMask | (use_buffer ? EnableMask : 0U));
-    REG_WRITE(GPIO_OUT_W1TC_REG, AnodeMask | ResetMask | ClockMask | SeparatorMask);
-}
-
 class Scan {
 public:
+    // Configure before enabling the GPIO drivers or starting the scan timer.
+    void set_separator_enabled(bool enabled) { separator_mask_ = enabled ? SeparatorMask : 0; }
+
+    uint32_t output_mask(bool use_buffer) const {
+        return AnodeMask | ResetMask | ClockMask | separator_mask_ | LedMask | (use_buffer ? EnableMask : 0U);
+    }
+
+    void idle_outputs(bool use_buffer = true) const {
+        REG_WRITE(GPIO_OUT_W1TS_REG, LedMask | (use_buffer ? EnableMask : 0U));
+        REG_WRITE(GPIO_OUT_W1TC_REG, AnodeMask | ResetMask | ClockMask | separator_mask_);
+    }
+
     void set_frame(const uint8_t digits[4], uint8_t colon, uint8_t brightness, bool reverse_tubes) {
         uint32_t next = (static_cast<uint32_t>(brightness) << 17) | (static_cast<uint32_t>(colon) << 16);
         for (unsigned position = 0; position < 4; ++position) {
@@ -59,7 +66,9 @@ public:
             }
             REG_WRITE(GPIO_OUT_W1TS_REG, 1UL << (FirstAnode + position_));
         }
-        REG_WRITE((current & (1UL << 16)) ? GPIO_OUT_W1TS_REG : GPIO_OUT_W1TC_REG, SeparatorMask);
+        if (separator_mask_ != 0) {
+            REG_WRITE((current & (1UL << 16)) ? GPIO_OUT_W1TS_REG : GPIO_OUT_W1TC_REG, separator_mask_);
+        }
         REG_WRITE(pwm_ < (current >> 17) ? GPIO_OUT_W1TC_REG : GPIO_OUT_W1TS_REG, LedMask);
         position_ = (position_ + 1) & 3;
         if (++pwm_ == 9) pwm_ = 0;
@@ -70,6 +79,7 @@ private:
     static_assert(__atomic_always_lock_free(sizeof(uint32_t), nullptr), "frame must be lock-free");
     static constexpr uint32_t BlankFrame = 0x1111U * BLANK_DIGIT;
     uint32_t frame_ = BlankFrame;
+    uint32_t separator_mask_ = SeparatorMask;
     uint8_t position_ = 0;
     uint8_t pwm_ = 0;
 };

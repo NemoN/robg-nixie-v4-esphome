@@ -63,7 +63,12 @@ def clock_panel(code, labels, registry):
             {"type": "tile", "entity": ENTITIES["brightness"], "name": labels["brightness"],
              "features": [{"type": "numeric-input", "style": "slider"}]},
             *selection_cards("effect", labels, registry),
-            *selection_cards("separator", labels, registry),
+            {
+                "type": "conditional",
+                "conditions": [{"condition": "state", "entity": ENTITIES["separator"],
+                                "state": registry["separator_options"]}],
+                "card": {"type": "vertical-stack", "cards": selection_cards("separator", labels, registry)},
+            },
             diagnostics(labels),
         ]},
     }

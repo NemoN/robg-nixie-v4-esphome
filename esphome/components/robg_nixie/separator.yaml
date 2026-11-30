@@ -1,0 +1,3 @@
+id: nixie_separator
+name: ${registry.separator}
+options: ${registry.separator_options}

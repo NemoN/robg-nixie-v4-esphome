@@ -16,6 +16,7 @@ constexpr uint32_t TestDigitDurationMs = 500;
 }  // namespace
 
 void RobgNixie::setup() {
+  scan_.set_separator_enabled(separator_select_ != nullptr);
   configure_scan_();
   restore_settings_();
   if (is_failed()) return;
@@ -26,8 +27,8 @@ void RobgNixie::setup() {
     show_startup_digit_(0);
   }
   update_();
-  ESP_LOGCONFIG(TAG, "Display ready, reversed tubes: %s, GPIO26 buffer enabled: %s",
-                YESNO(reverse_tubes_), YESNO(use_buffer_));
+  ESP_LOGCONFIG(TAG, "Display ready, reversed tubes: %s, GPIO26 buffer enabled: %s, GPIO23 separator enabled: %s",
+                YESNO(reverse_tubes_), YESNO(use_buffer_), YESNO(separator_select_ != nullptr));
 }
 
 void RobgNixie::restore_settings_() {
@@ -54,19 +55,17 @@ bool IRAM_ATTR RobgNixie::scan_alarm_(gptimer_handle_t, const gptimer_alarm_even
 bool RobgNixie::check_driver_(esp_err_t result, const char *operation) {
   if (result == ESP_OK) return true;
   scan_.blank();
-  robg_display::idle_outputs(use_buffer_);
+  scan_.idle_outputs(use_buffer_);
   ESP_LOGE(TAG, "%s: %s", operation, esp_err_to_name(result));
   mark_failed();
   return false;
 }
 
 void RobgNixie::configure_scan_() {
-  using namespace robg_display;
   // Preload inactive levels before enabling the output drivers.
-  idle_outputs(use_buffer_);
+  scan_.idle_outputs(use_buffer_);
   gpio_config_t outputs{};
-  outputs.pin_bit_mask = AnodeMask | ResetMask | ClockMask | SeparatorMask | LedMask;
-  if (use_buffer_) outputs.pin_bit_mask |= EnableMask;
+  outputs.pin_bit_mask = scan_.output_mask(use_buffer_);
   outputs.mode = GPIO_MODE_OUTPUT;
   if (!check_driver_(gpio_config(&outputs), "gpio_config")) return;
 
@@ -103,7 +102,7 @@ void RobgNixie::stop_scan_() {
   scan_.blank();
   check_driver_(gptimer_stop(timer_), "gptimer_stop");
   check_driver_(gptimer_disable(timer_), "gptimer_disable");
-  robg_display::idle_outputs(use_buffer_);
+  scan_.idle_outputs(use_buffer_);
   scanning_ = false;
 }
 
@@ -156,7 +155,10 @@ void RobgNixie::update_() {
   // Anchor every deadline to wall time, including after sync or a delayed callback.
   const uint16_t phase_ms = wall.tv_sec == last_epoch_ ? wall.tv_usec / 1000 : 0;
   const bool visible = display_enabled_ && !startup_test_active_;
-  set_timeout("frame", clock_next_frame_ms(&clock_, phase_ms, visible), [this]() { update_(); });
+  // Ignore saved blink settings on a board without lamps. Keep them for a later profile change.
+  Clock frame_clock = clock_;
+  if (separator_select_ == nullptr) frame_clock.settings.separator = 0;
+  set_timeout("frame", clock_next_frame_ms(&frame_clock, phase_ms, visible), [this]() { update_(); });
 
   if (startup_test_active_) return;
   if (!time_valid() || !visible) {
@@ -165,7 +167,7 @@ void RobgNixie::update_() {
   }
 
   uint8_t digits[4], colon, brightness;
-  clock_frame_for_visibility(&clock_, phase_ms, true, digits, &colon, &brightness);
+  clock_frame_for_visibility(&frame_clock, phase_ms, true, digits, &colon, &brightness);
   scan_.set_frame(digits, colon, brightness, reverse_tubes_);
   start_scan_();
 }
