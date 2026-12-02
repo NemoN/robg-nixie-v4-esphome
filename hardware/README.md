@@ -2,6 +2,8 @@
 
 The main circuit in the diagram and the pin table cover the direct-wired V4 with backlighting only. The inset shows the extra branch for a board with separator lamps. The original MSP430 is removed, and a DIP-20 plug takes its place. The CD4017, tube drivers and high-voltage converter stay on the clock board. [Retrofit schematic](retrofit.svg)
 
+Open the editable sketch in Fritzing 1.0.8 or later and choose the **Schematic** tab. Both Schematic and Breadboard show the tested adapter and its low-voltage power wiring, with GPIO23 and socket pin 12 open. The sketch includes simplified ESP32, V4 socket and buck converter symbols. For the optional separator circuit, see the inset in the SVG. [Download the Fritzing sketch](robg-v4-retrofit.fzz)
+
 **High voltage.** The original converter produces approximately 180 V and remains powered when Home Assistant turns off the display. Disconnect the 12 V adapter before opening the case. Before touching the circuitry, soldering or moving the DIP adapter, verify with a suitably rated meter that the high-voltage capacitor has discharged. High-voltage measurements require appropriate equipment and experience.
 
 ## Parts

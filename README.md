@@ -6,7 +6,7 @@ The adapter uses a DIP-20 plug, seven GPIO signals and a 5 V buck converter powe
 
 [![Retrofit schematic showing the ESP32, adapter resistors, MSP430 socket and power connections](hardware/retrofit.svg)](hardware/retrofit.svg)
 
-**[Hardware and wiring guide](hardware/README.md)** · **[ESPHome configuration](esphome/nixie-uhr.yaml)** · **[Home Assistant dashboard](home-assistant/dashboard.py)**
+**[Hardware and wiring guide](hardware/README.md)** · **[Editable Fritzing sketch](hardware/robg-v4-retrofit.fzz)** · **[ESPHome configuration](esphome/nixie-uhr.yaml)** · **[Home Assistant dashboard](home-assistant/dashboard.py)**
 
 ## Choose the display hardware
 
