@@ -32,6 +32,12 @@ Leave DIP pins 1–4, 12 and 14–19 open on the adapter. This includes pin 1, t
 
 The board marked **v4** used here has one backlight LED per tube. No separate colon lamp is visible between the two middle tubes. RobG lists the hour/minute separator among the additions to a later kit. The V5 reference schematic labels socket pin 12 `COL`. Leave GPIO23 unwired on this V4 adapter. The default firmware leaves the pin unconfigured. The backlight uses GPIO25 independently. [Original kit description](https://www.tindie.com/products/robg/msp430-nixie-clock-kit/)
 
+## Blue backlight on the tested V4
+
+GPIO25 connects through **1 kΩ** to MSP430 socket pin **13**. The **47 kΩ** pull-up goes from that same socket pin to the DevKitC **3V3** pin. It holds the backlight off when the 3V3 rail is powered and GPIO25 is high impedance. The two resistors are on the adapter.
+
+On the tested V4, socket pin 13 connects to the PNP driver’s base through the original on-board resistor, measured at **3.26 kΩ**. The transistor switches power to the blue LEDs when pin 13 is driven low. The retrofit was tested on the assembled clock using the Home Assistant backlight control and its brightness levels from **0** (off) to **9** (full brightness).
+
 ## Optional separator driver
 
 | Hardware | GPIO23 on the adapter | ESPHome configuration |
