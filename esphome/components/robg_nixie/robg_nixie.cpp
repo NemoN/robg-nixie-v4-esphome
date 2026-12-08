@@ -4,6 +4,7 @@
 #include <driver/gpio.h>
 #include <esp_system.h>
 #include <sys/time.h>
+#include "esphome/core/hal.h"
 #include "esphome/core/log.h"
 
 namespace esphome::robg_nixie {
@@ -39,8 +40,8 @@ void RobgNixie::restore_settings_() {
     config = saved;
 
   clock_init(&clock_, config.settings);
-  display_enabled_ = config.display_mode == On;
-  PUBLISH_STATE(display_switch_, display_enabled_);
+  manual_display_enabled_ = config.display_mode == On;
+  PUBLISH_STATE(display_switch_, display_enabled());
   PUBLISH_STATE(effect_select_, clock_.settings.effect);
   PUBLISH_STATE(separator_select_, clock_.settings.separator);
   PUBLISH_STATE(hour_24_switch_, clock_.settings.mode24);
@@ -152,28 +153,73 @@ void RobgNixie::update_() {
     if (report) PUBLISH_STATE(time_valid_binary_sensor_, valid);
   }
 
-  // Anchor every deadline to wall time, including after sync or a delayed callback.
+  const CountdownFrame countdown = countdown_.frame(millis_64());
+  if (countdown_remaining_sensor_ && countdown_remaining_sensor_->get_raw_state() != countdown.seconds)
+    countdown_remaining_sensor_->publish_state(countdown.seconds);
+
+  // Clock effects follow wall time. Countdown frames follow the monotonic deadline.
   const uint16_t phase_ms = wall.tv_sec == last_epoch_ ? wall.tv_usec / 1000 : 0;
-  const bool visible = display_enabled_ && !startup_test_active_;
+  const bool visible = display_enabled() && !startup_test_active_;
   // Ignore saved blink settings on a board without lamps. Keep them for a later profile change.
   Clock frame_clock = clock_;
   if (separator_select_ == nullptr) frame_clock.settings.separator = 0;
-  set_timeout("frame", clock_next_frame_ms(&frame_clock, phase_ms, visible), [this]() { update_(); });
+  const uint16_t next_ms = countdown.next_ms ? countdown.next_ms : clock_next_frame_ms(&frame_clock, phase_ms, visible);
+  set_timeout("frame", next_ms, [this]() { update_(); });
 
   if (startup_test_active_) return;
-  if (!time_valid() || !visible) {
+  uint8_t digits[4], colon, brightness;
+  if (countdown.next_ms) {
+    countdown.digits(digits);
+    colon = countdown.format == CountdownFormat::MinutesSeconds && separator_select_ != nullptr;
+    brightness = clock_.settings.brightness;
+  } else if (time_valid() && visible) {
+    clock_frame_for_visibility(&frame_clock, phase_ms, true, digits, &colon, &brightness);
+  } else {
     stop_scan_();
     return;
   }
-
-  uint8_t digits[4], colon, brightness;
-  clock_frame_for_visibility(&frame_clock, phase_ms, true, digits, &colon, &brightness);
   scan_.set_frame(digits, colon, brightness, reverse_tubes_);
   start_scan_();
 }
 
+void RobgNixie::start_countdown(int32_t seconds) {
+  if (countdown_.start(seconds, millis_64())) {
+    update_();
+  } else {
+    ESP_LOGW(TAG, "Countdown duration must be between 1 and 5999 seconds");
+  }
+}
+
+void RobgNixie::start_number_countdown(int32_t value) {
+  if (countdown_.start(value, millis_64(), CountdownFormat::Decimal)) {
+    update_();
+  } else {
+    ESP_LOGW(TAG, "Number countdown must start between 0 and 9999");
+  }
+}
+
+void RobgNixie::cancel_countdown() {
+  countdown_.cancel();
+  update_();
+}
+
 void RobgNixie::set_display_enabled(bool value) {
-  change_(display_enabled_, value, display_switch_);
+  if (manual_display_enabled_ != value) {
+    manual_display_enabled_ = value;
+    save_();
+  }
+  if (motion_display_enabled_.has_value()) motion_display_enabled_ = value;
+  update_();
+  PUBLISH_STATE(display_switch_, value);
+}
+
+void RobgNixie::set_motion_display_enabled(std::optional<bool> value) {
+  const bool was_enabled = display_enabled();
+  motion_display_enabled_ = value;
+  const bool enabled = display_enabled();
+  if (enabled == was_enabled) return;
+  update_();
+  PUBLISH_STATE(display_switch_, enabled);
 }
 
 void RobgNixie::set_24_hour(bool value) { change_(clock_.settings.mode24, value, hour_24_switch_); }
@@ -192,7 +238,7 @@ void RobgNixie::set_separator(uint8_t value) {
 }
 
 void RobgNixie::save_() {
-  const SavedSettings saved{clock_.settings, display_enabled_ ? On : Off};
+  const SavedSettings saved{clock_.settings, manual_display_enabled_ ? On : Off};
   if (!preference_.save(&saved)) ESP_LOGW(TAG, "Could not save display settings");
 }
 

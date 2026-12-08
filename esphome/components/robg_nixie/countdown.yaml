@@ -1,0 +1,61 @@
+api:
+  actions:
+    - action: start_countdown
+      variables:
+        seconds: int
+      then:
+        - lambda: id(robg_clock).start_countdown(seconds);
+    - action: start_number_countdown
+      variables:
+        start_value: int
+      then:
+        - lambda: id(robg_clock).start_number_countdown(start_value);
+
+number:
+  - platform: template
+    id: countdown_minutes
+    name: ${registry.countdown_minutes}
+    unit_of_measurement: min
+    mode: box
+    min_value: 0
+    max_value: 99
+    step: 1
+    initial_value: 5
+    optimistic: true
+  - platform: template
+    id: countdown_seconds
+    name: ${registry.countdown_seconds}
+    unit_of_measurement: s
+    mode: box
+    min_value: 0
+    max_value: 59
+    step: 1
+    initial_value: 0
+    optimistic: true
+
+  - platform: template
+    id: countdown_start_value
+    name: ${registry.countdown_start_value}
+    mode: box
+    min_value: 0
+    max_value: 9999
+    step: 1
+    initial_value: 9999
+    optimistic: true
+
+button:
+  - platform: template
+    name: ${registry.countdown_start}
+    icon: mdi:timer-play-outline
+    on_press:
+      - lambda: id(robg_clock).start_countdown(int(id(countdown_minutes).state) * 60 + int(id(countdown_seconds).state));
+  - platform: template
+    name: ${registry.number_countdown_start}
+    icon: mdi:counter
+    on_press:
+      - lambda: id(robg_clock).start_number_countdown(int(id(countdown_start_value).state));
+  - platform: template
+    name: ${registry.countdown_cancel}
+    icon: mdi:timer-off-outline
+    on_press:
+      - lambda: id(robg_clock).cancel_countdown();

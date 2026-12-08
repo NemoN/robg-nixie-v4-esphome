@@ -1,16 +1,17 @@
 import esphome.codegen as cg
 import esphome.config_validation as cv
-from esphome.components import binary_sensor, esp32, number, select, switch, time
-from esphome.const import CONF_BRIGHTNESS, CONF_EFFECT, CONF_ID, CONF_OPTIONS, CONF_TIME_ID
+from esphome.components import binary_sensor, esp32, number, select, sensor, switch, time
+from esphome.const import CONF_BRIGHTNESS, CONF_EFFECT, CONF_ID, CONF_OPTIONS, CONF_TIME_ID, DEVICE_CLASS_DURATION, UNIT_SECOND
 
 DEPENDENCIES = ["esp32", "time"]
-AUTO_LOAD = ["binary_sensor", "number", "select", "switch"]
+AUTO_LOAD = ["binary_sensor", "number", "select", "sensor", "switch"]
 CONF_REVERSE_TUBES = "reverse_tubes"
 CONF_USE_BUFFER = "use_buffer"
 CONF_DISPLAY = "display"
 CONF_SEPARATOR = "separator"
 CONF_HOUR_24 = "hour_24"
 CONF_TIME_VALID = "time_valid"
+CONF_COUNTDOWN_REMAINING = "countdown_remaining"
 
 # Keep the original option order because the indices are persisted in flash.
 def labeled_select(defaults):
@@ -41,6 +42,9 @@ CONFIG_SCHEMA = cv.All(
         ),
         cv.Optional(CONF_BRIGHTNESS): number.number_schema(number.ApplyNumber),
         cv.Optional(CONF_TIME_VALID): binary_sensor.binary_sensor_schema(),
+        cv.Optional(CONF_COUNTDOWN_REMAINING): sensor.sensor_schema(
+            unit_of_measurement=UNIT_SECOND, device_class=DEVICE_CLASS_DURATION, accuracy_decimals=0
+        ),
     }).extend(cv.COMPONENT_SCHEMA),
     esp32.only_on_variant(supported=[esp32.VARIANT_ESP32]),
 )
@@ -69,3 +73,4 @@ async def to_code(config):
                   step=1, apply="set_brightness(value)")
     sensors = binary_sensor.sub_binary_sensors(config)
     await sensors(CONF_TIME_VALID, var.set_time_valid_binary_sensor)
+    await sensor.sub_sensors(config)(CONF_COUNTDOWN_REMAINING, var.set_countdown_remaining_sensor)

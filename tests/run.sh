@@ -8,6 +8,10 @@ component=esphome/components/robg_nixie
   "$component/clock.c" tests/test_clock.c -o "$work/test-clock"
 "$work/test-clock"
 
+"${CXX:-c++}" -std=c++17 -Wall -Wextra -Werror -I"$component" tests/test_countdown.cpp -o "$work/test-countdown"
+"$work/test-countdown"
+echo "Countdown timing and all four digits passed"
+
 # Only register writes and ROM delays need stand-ins for the scan test.
 mkdir -p "$work/include/soc"
 for header in esp_attr.h esp_rom_sys.h soc/gpio_reg.h soc/soc.h; do

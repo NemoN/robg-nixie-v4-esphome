@@ -1,10 +1,13 @@
 #pragma once
 
+#include <optional>
 #include <driver/gptimer.h>
+#include "countdown.h"
 #include "display_scan.h"
 #include "esphome/components/binary_sensor/binary_sensor.h"
 #include "esphome/components/number/number.h"
 #include "esphome/components/select/select.h"
+#include "esphome/components/sensor/sensor.h"
 #include "esphome/components/switch/switch.h"
 #include "esphome/components/time/real_time_clock.h"
 #include "esphome/core/component.h"
@@ -19,6 +22,7 @@ class RobgNixie : public Component {
   SUB_SWITCH(hour_24)
   SUB_NUMBER(brightness)
   SUB_BINARY_SENSOR(time_valid)
+  SUB_SENSOR(countdown_remaining)
 
  public:
   void set_time(time::RealTimeClock *value) { rtc_ = value; }
@@ -29,7 +33,11 @@ class RobgNixie : public Component {
   float get_setup_priority() const override { return setup_priority::HARDWARE; }
 
   void set_ota_active(bool value);
+  void start_countdown(int32_t seconds);
+  void start_number_countdown(int32_t value);
+  void cancel_countdown();
   void set_display_enabled(bool value);
+  void set_motion_display_enabled(std::optional<bool> value);
   void set_24_hour(bool value);
   void set_brightness(float value);
   void set_effect(uint8_t value);
@@ -53,6 +61,7 @@ class RobgNixie : public Component {
   void show_startup_digit_(uint8_t digit);
   bool check_driver_(esp_err_t result, const char *operation);
   void update_();
+  bool display_enabled() const { return motion_display_enabled_.value_or(manual_display_enabled_); }
   void save_();
   template<typename Entity>
   void change_(uint8_t &field, uint8_t value, Entity *entity) {
@@ -69,8 +78,10 @@ class RobgNixie : public Component {
   gptimer_handle_t timer_{nullptr};
   robg_display::Scan scan_;
   Clock clock_{};
+  Countdown countdown_;
   time_t last_epoch_{-1};
-  uint8_t display_enabled_{0};
+  bool manual_display_enabled_{false};
+  std::optional<bool> motion_display_enabled_;
   bool startup_test_active_{false};
   bool reverse_tubes_{true};
   bool use_buffer_{true};

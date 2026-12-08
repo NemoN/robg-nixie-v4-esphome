@@ -1,0 +1,181 @@
+substitutions:
+  registry: !include components/robg_nixie/translations/en.yaml
+
+packages:
+  countdown: !include components/robg_nixie/countdown.yaml
+
+esphome:
+  # Keep the original mDNS and OTA address.
+  name: nixie-uhr
+  friendly_name: ${registry.device_name}
+  min_version: 2026.11.0
+  on_boot:
+    - priority: 900
+      then:
+        - lambda: |-
+            // Copy stored PIR settings before the template entities restore their state.
+            // These are the previous firmware's object ID hashes.
+            auto enabled_pref = id(nixie_motion_display).make_entity_preference<bool>();
+            bool enabled;
+            if (!enabled_pref.load(&enabled) && global_preferences->make_preference<bool>(1520085634U).load(&enabled))
+              enabled_pref.save(&enabled);
+
+            auto timeout_pref = id(nixie_motion_timeout).make_entity_preference<float>();
+            float seconds;
+            if (!timeout_pref.load(&seconds) && global_preferences->make_preference<float>(3287917851U).load(&seconds)
+                && seconds >= 1 && seconds <= 1800)
+              timeout_pref.save(&seconds);
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+    advanced:
+      flash_chip: generic
+      sram1_as_iram: true
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [robg_nixie]
+
+logger:
+
+wifi:
+  reboot_timeout: 0s
+  ap:
+    ssid: ${registry.setup_network}
+    password: !secret nixie_setup_password
+
+captive_portal:
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: !secret nixie_api_key
+
+ota:
+  - platform: esphome
+    encryption: {}
+    on_begin:
+      - lambda: id(robg_clock).set_ota_active(true);
+    on_abort:
+      - lambda: id(robg_clock).set_ota_active(false);
+    on_error:
+      - lambda: id(robg_clock).set_ota_active(false);
+
+preferences:
+  flash_write_interval: 5s
+
+time:
+  - platform: sntp
+    id: berlin_time
+    timezone: Europe/Berlin
+    servers:
+      - 0.pool.ntp.org
+      - 1.pool.ntp.org
+      - 2.pool.ntp.org
+
+  - platform: homeassistant
+    id: ha_time
+    timezone: Europe/Berlin
+
+robg_nixie:
+  id: robg_clock
+  time_id: berlin_time
+  reverse_tubes: true
+  # Direct wiring. Enable only with the IPC0177 output enables wired to GPIO26.
+  use_buffer: false
+  display:
+    id: nixie_display
+    name: ${registry.display}
+    icon: mdi:clock-digital
+  effect:
+    id: nixie_effect
+    name: ${registry.effect}
+    options: ${registry.effect_options}
+  # Enable only on a board with a verified, wired separator driver.
+  # separator: !include components/robg_nixie/separator.yaml
+  hour_24:
+    id: nixie_24_hour
+    name: ${registry.hour_24}
+    icon: mdi:hours-24
+  brightness:
+    id: nixie_brightness
+    name: ${registry.brightness}
+    icon: mdi:brightness-6
+    mode: slider
+  time_valid:
+    id: nixie_time_valid
+    name: ${registry.time_valid}
+    entity_category: diagnostic
+  countdown_remaining:
+    name: ${registry.countdown_remaining}
+
+debug:
+
+binary_sensor:
+  - platform: gpio
+    id: nixie_motion
+    name: Motion
+    pin: GPIO4  # SR602 PIR
+    device_class: motion
+    on_press:
+      - lambda: |-
+          if (id(nixie_motion_display).state) {
+            id(robg_clock).set_motion_display_enabled(true);
+          }
+
+  - platform: copy
+    id: nixie_motion_active
+    source_id: nixie_motion
+    internal: true
+    trigger_on_initial_state: true
+    filters:
+      - delayed_off: !lambda return static_cast<uint32_t>(id(nixie_motion_timeout).state * 1000.0f);
+    on_release:
+      - lambda: |-
+          if (id(nixie_motion_display).state) {
+            id(robg_clock).set_motion_display_enabled(false);
+          }
+
+switch:
+  - platform: template
+    id: nixie_motion_display
+    name: Display on motion
+    icon: mdi:motion-sensor
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    turn_on_action:
+      - lambda: |-
+          id(robg_clock).set_motion_display_enabled(id(nixie_motion).state || id(nixie_motion_active).state);
+    turn_off_action:
+      - lambda: id(robg_clock).set_motion_display_enabled(std::nullopt);
+
+  # User LED on the 30-pin ESP32 board variant. The power LED is hardwired.
+  - platform: gpio
+    name: ESP32 onboard LED
+    pin: GPIO2
+    icon: mdi:led-outline
+    restore_mode: ALWAYS_OFF
+
+number:
+  - platform: template
+    id: nixie_motion_timeout
+    name: Motion timeout
+    entity_category: config
+    device_class: duration
+    unit_of_measurement: s
+    mode: box
+    min_value: 1
+    max_value: 1800
+    step: 1
+    initial_value: 60
+    optimistic: true
+    restore_value: true
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: ${registry.reset_reason}

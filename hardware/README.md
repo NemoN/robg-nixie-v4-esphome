@@ -2,7 +2,7 @@
 
 The main circuit in the diagram and the pin table cover the direct-wired V4 with backlighting only. The inset shows the extra branch for a board with separator lamps. The original MSP430 is removed, and a DIP-20 plug takes its place. The CD4017, tube drivers and high-voltage converter stay on the clock board. [Retrofit schematic](retrofit.svg)
 
-Open the editable sketch in Fritzing 1.0.8 or later and choose the **Schematic** tab. Both Schematic and Breadboard show the tested adapter and its low-voltage power wiring, with GPIO23 and socket pin 12 open. The sketch includes simplified ESP32, V4 socket and buck converter symbols. For the optional separator circuit, see the inset in the SVG. [Download the Fritzing sketch](robg-v4-retrofit.fzz)
+[![V4 socket adapter wiring with the optional separator circuit in the inset](retrofit.svg)](retrofit.svg)
 
 **High voltage.** The original converter produces approximately 180 V and remains powered when Home Assistant turns off the display. Disconnect the 12 V adapter before opening the case. Before touching the circuitry, soldering or moving the DIP adapter, verify with a suitably rated meter that the high-voltage capacitor has discharged. High-voltage measurements require appropriate equipment and experience.
 
@@ -10,6 +10,7 @@ Open the editable sketch in Fritzing 1.0.8 or later and choose the **Schematic**
 
 - RobG MSP430 Nixie Clock kit, board revision V4, with its 12 V supply.
 - ESP32-DevKitC V4 with a classic WROOM-32 or WROOM-32E module and 4 MB flash.
+- SR602 PIR motion sensor for motion-controlled display. Its output connects to ESP32 GPIO4.
 - DIP-20 male plug for the MSP430 socket, insulated hookup wire and mounting hardware.
 - Buck converter rated for the 12 V input and the ESP32’s Wi-Fi current peaks, adjusted to 5.0 V.
 - Five 1 kΩ resistors, two 4.7 kΩ resistors, seven 47 kΩ resistors and one 10 kΩ resistor.
@@ -54,4 +55,4 @@ On the V5 reference schematic the driver input is **COL at MSP430 socket pin 12*
 1. Identify J2’s positive and ground terminals by continuity to the center and sleeve of an unpowered barrel plug. Check polarity against your own supply. Wire the confirmed 12 V and GND terminals to the buck input. The original board keeps its existing power connection.
 2. Set the buck output to **5.0 V** with the ESP32 disconnected. After removing power and checking discharge, connect OUT+ to the DevKitC **5V** pin and OUT− to **GND**. DIP pin 20, the buck return and ESP32 GND share a common ground. The ESP32 **3V3** pin supplies the LED pull-up only. Use one DevKitC supply at a time. Disconnect the buck output and socket adapter before USB programming. [Espressif DevKitC power supply options](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html#power-supply-options)
 3. Confirm that the clock uses approximately **3.3 V logic** before attaching ESP32 GPIOs directly. The reference points are CD4017 pin 16 (supply) and pin 8 (GND). Attach insulated test leads with the V4 unplugged and discharged. A board with different logic levels needs a different interface. The signal map was cross-checked against the V5 circuit as a reference for the V4 retrofit. Verify pin orientation, signal continuity and the logic rail on your board. [TI CD4017B pinout](https://www.ti.com/product/CD4017B)
-4. With power removed and the capacitor discharged, check for shorts, connect the adapter in the marked orientation and close the enclosure. At the next cold start, each tube should show all ten digits in sequence. After the test, check for valid time in Home Assistant and enable the display.
+4. With power removed and the capacitor discharged, check for shorts, connect the adapter in the marked orientation and close the enclosure. At the next cold start, each tube should show all ten digits in sequence. Once **Time synchronized** is on in Home Assistant, move in front of the PIR sensor to display the time. For a build without the sensor, turn off **Display on motion** and turn on **Display**.

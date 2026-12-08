@@ -3,15 +3,16 @@ setup_network: Nixie Clock Setup
 display: Display
 hour_24: 24-hour clock
 brightness: Backlight
+countdown_minutes: Countdown minutes
+countdown_seconds: Countdown seconds
+countdown_start: Start countdown
+countdown_start_value: Starting number
+number_countdown_start: Start number countdown
+countdown_cancel: Cancel countdown
+countdown_remaining: Countdown remaining
 effect: Cathode protection
 separator: Separator
 time_valid: Time synchronized
 reset_reason: Last reset reason
 effect_options: ['Off', Slot machine, Interval]
 separator_options: ['Off', PM, Blink every second, Blink every second + PM]
-language_label: Sprache / Language
-synchronized: Synchronized
-waiting: Waiting for time source
-unavailable: Unavailable
-reboot_prefix: 'Reboot requested by '
-reset_reasons: {}
